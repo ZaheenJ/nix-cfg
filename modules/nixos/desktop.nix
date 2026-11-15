@@ -9,6 +9,7 @@
   };
 
   hardware.bluetooth.enable = true;
+  services.flatpak.enable = true;
 
   services.pipewire = {
     enable = true;
