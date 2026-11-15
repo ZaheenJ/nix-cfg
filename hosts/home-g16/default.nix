@@ -12,6 +12,7 @@
     ../../modules/nixos/core.nix
     ../../modules/nixos/desktop.nix
     ../../modules/nixos/desktop-niri.nix
+    ../../modules/nixos/desktop-plasma.nix
     ../../modules/nixos/gaming.nix
     ../../modules/nixos/tailscale.nix
     inputs.gaze.nixosModules.default

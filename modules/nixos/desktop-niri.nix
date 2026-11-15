@@ -1,6 +1,7 @@
 { pkgs, ... }:
 {
   programs.niri.enable = true;
+  services.displayManager.defaultSession = "niri";
 
   # The greeter runs its own compositor; greetd launches the chosen Wayland
   # session after authentication.
