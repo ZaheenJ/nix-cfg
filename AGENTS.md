@@ -112,11 +112,10 @@ Day-to-day changes to home-g16 are applied on that machine with
   - `home/hosts/home-g16/serein.nix` wraps only the laptop's Serein package;
     `local.serein.package` keeps terminal, niri, and desktop/URL launches aligned.
     Remove the workaround once an upstream fix is verified on this laptop.
-  - *Status (2026-11-14)*: Updated Serein `bedb57c0` and the complete Linux
-    system built successfully with the original optimization settings. Large
-    packages were staged separately to limit memory use. No unwrapped
-    startup/media power test on this laptop has verified a fix. Keep the
-    Intel-only wrapper until that hardware check passes.
+  - *Status (2026-11-21)*: Serein `058e3357` built with the original
+    optimization settings. Its GStreamer changes cover screen capture crops.
+    No unwrapped startup/media power test on this laptop has verified a fix
+    for the VA-API discovery wakeup. Keep the Intel-only wrapper.
 
 - **Pi output budget after Billion Context compression**:
   - Pi sizes output from stale pre-compression usage. On 2026-10-09, it
@@ -136,20 +135,13 @@ Day-to-day changes to home-g16 are applied on that machine with
     actual published `restoreOutputBudget` left a native Pi budget of 3,312 unchanged despite
     a known 65,536 ceiling. Retain the patched 0.1.178 pin and regression tests.
     Audited source: [0.1.211 commit](https://github.com/ranxianglei/billion-context/tree/e226544f556712e33f3ef1d9fe5b4dc2b7715e15).
-  - *Rechecked (2026-11-14)*: Current upstream
-    [restoreOutputBudget](https://github.com/ranxianglei/billion-context/blob/master/src/server/side-request.ts)
+  - *Rechecked (2026-11-21)*: [Pi 1.5.2](https://github.com/earendil-works/pi/blob/v1.5.2/packages/ai/src/api/simple-options.ts)
+    still clamps the output budget against the client-side context estimate.
+    Published Billion Context 0.1.216's
+    [restoreOutputBudget](https://github.com/ranxianglei/billion-context/blob/6a641f378537e06e7430ec90c9abf035ffa12377/src/server/side-request.ts)
     still gates restoration above 200 tokens on the Dsh lane. Keep the Pi
-    workaround; the pinned proxy's regression checks pass.
+    workaround and its regression checks.
 
-- **Reedline (Nushell) — Helix Normal Mode History Hint Completion**:
-  - *Symptom*: Pressing `l` (or Right Arrow) on the last character in `helix_normal` mode does not complete the history autosuggestion (ghost text), unlike in `vi_normal` mode.
-  - *Root Cause*: In `reedline/src/core_editor/editor.rs`, `is_cursor_at_buffer_end()` checks `!cursor.is_empty()` to avoid clobbering visual selections during hint insertion. Under Helix mode's selection-first model (`RestPolicy::BlockOverNewline`), the resting normal-mode cursor is always a 1-grapheme selection range (`anchor != head`), causing `is_cursor_at_buffer_end()` to unconditionally return `false` and reject the completion event.
-  - *Upstream PR*: [nushell/reedline#1192](https://github.com/nushell/reedline/pull/1192).
-  - *Status (2026-11-01)*: PR 1192 is merged. The updated Linux pin provides
-    Nushell 0.116.1, which includes the fix; the unchanged Mac pin still has
-    0.115.1. `overlays/default.nix` now applies `overlays/reedline-1192.patch`
-    only below 0.116.0, so Linux uses upstream Nushell and the Mac keeps its
-    workaround. Remove the overlay and patch once the Mac pin catches up.
 - **NVIDIA open driver — battery NVPCF D0 wakeups**:
   - *Symptom*: On battery, each 1% charge drop wakes the otherwise idle dGPU
     from D3cold to D0 for about 22.6 seconds. Reproduced twice on this GU605MI;
@@ -165,7 +157,8 @@ Day-to-day changes to home-g16 are applied on that machine with
     stable driver and should be removed once the PR is released upstream. An
     incompatible or already-applied patch will intentionally fail the build
     rather than silently losing the workaround.
-  - *Rechecked (2026-11-14)*: PR 1299 remains open. Keep the local patch.
+  - *Rechecked (2026-11-20)*: PR 1299 remains open and the Linux pin still
+    selects 595.112.07. Keep the local patch.
 
 ## User preferences (load-bearing)
 
@@ -228,7 +221,7 @@ modules/nixos/            # shared core, desktop, and capability modules
 home/common/              # shared Home Manager modules and assets
 home/profiles/            # reusable capability bundles
 home/hosts/               # identity, profile selection, host-only modules
-overlays/                 # package overrides shared by both outputs
+overlays/                 # package overrides selected by the hosts
 pkgs/                     # custom packages not in nixpkgs
 inventory/                # captured Arch system state (historical reference)
 ```
