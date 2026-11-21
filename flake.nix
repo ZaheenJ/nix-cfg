@@ -61,14 +61,12 @@
     }@inputs:
     let
       system = "x86_64-linux";
-      overlays = [ (import ./overlays) ];
     in
     {
       nixosConfigurations.home-g16 = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = { inherit inputs; };
         modules = [
-          { nixpkgs.overlays = overlays; }
           ./hosts/home-g16
           lanzaboote.nixosModules.lanzaboote
           home-manager.nixosModules.home-manager
@@ -92,7 +90,6 @@
       darwinConfigurations.mandubumz-server = nix-darwin.lib.darwinSystem {
         specialArgs = { inherit inputs; };
         modules = [
-          { nixpkgs.overlays = overlays; }
           ./hosts/mandubumz-server
           home-manager-darwin.darwinModules.home-manager
           {
