@@ -7,6 +7,7 @@
 
   programs.kde-pim.enable = false;
   services.orca.enable = false;
+  services.flatpak.enable = true;
 
   # Keep the standard Plasma session, excluding the module's optional apps.
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
