@@ -61,6 +61,10 @@
     }@inputs:
     let
       system = "x86_64-linux";
+      gazePackage = inputs.gaze.packages.${system}.gaze.overrideAttrs (oldAttrs: {
+        # nixpkgs requires aws-lc-sys to link against its system library.
+        buildInputs = oldAttrs.buildInputs ++ [ nixpkgs.legacyPackages.${system}.aws-lc ];
+      });
     in
     {
       nixosConfigurations.home-g16 = nixpkgs.lib.nixosSystem {
@@ -71,6 +75,7 @@
           lanzaboote.nixosModules.lanzaboote
           home-manager.nixosModules.home-manager
           {
+            services.gaze.package = gazePackage;
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
@@ -107,8 +112,7 @@
         ];
       };
 
-      # Convenience: `nix build .#gaze` builds the upstream flake's package.
-      packages.${system}.gaze = inputs.gaze.packages.${system}.gaze;
+      packages.${system}.gaze = gazePackage;
 
       # `nix fmt` support
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
