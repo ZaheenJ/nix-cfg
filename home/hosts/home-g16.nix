@@ -9,6 +9,7 @@
     ../profiles/desktop-agnostic.nix
     ../profiles/browser-extras.nix
     ../profiles/password-manager.nix
+    ../profiles/file-encryption.nix
     ../profiles/communications.nix
     ../profiles/media.nix
     ../profiles/music.nix
