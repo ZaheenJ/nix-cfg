@@ -1,21 +1,19 @@
-if (( $# < 3 || $# > 4 )); then
-  printf 'Usage: age_fe FOLDER [ARCHIVE]\n       age_fd ARCHIVE [DIRECTORY]\n' >&2
+if (( $# < 1 || $# > 2 )); then
+  printf 'Usage: gpg_fe FOLDER [ARCHIVE]\n       gpg_fd ARCHIVE [DIRECTORY]\n' >&2
   exit 2
 fi
 
-operation=$1
-identity=$2
-input=$(realpath -e -- "$3")
+input=$(realpath -e -- "$1")
 case "$operation" in
   encrypt)
     if [[ ! -d $input ]]; then
       printf 'Expected a directory: %s\n' "$input" >&2
       exit 1
     fi
-    output=${4:-"$input.tar.age"}
+    output=${2:-"$input.tar.gpg"}
     ;;
   decrypt)
-    output=${4:-"${input%.tar.age}.restored"}
+    output=${2:-"${input%.tar.gpg}.restored"}
     ;;
   *) exit 2 ;;
 esac
@@ -31,14 +29,14 @@ if [[ $operation == encrypt && $output == "${input%/}/"* ]]; then
   exit 1
 fi
 
-staging=$(mktemp -d -- "$parent/.age-folder.XXXXXXXX")
+staging=$(mktemp -d -- "$parent/.gpg-folder.XXXXXXXX")
 trap 'rm -rf -- "$staging"' EXIT
 
 if [[ $operation == encrypt ]]; then
-  tar -C "$input" -cf - . | age -e -i "$identity" -o "$staging/output"
+  tar -C "$input" -cf - . | gpg --no-symkey-cache --symmetric --output "$staging/output"
 else
   mkdir -- "$staging/output"
-  age -d -i "$identity" "$input" | tar --ignore-zeros -C "$staging/output" -xf -
+  gpg --no-symkey-cache --decrypt "$input" | tar --ignore-zeros -C "$staging/output" -xf -
 fi
 
 # Publish the output after both commands in the pipeline succeed.

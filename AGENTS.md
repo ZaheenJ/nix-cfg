@@ -79,6 +79,17 @@ Day-to-day changes to home-g16 are applied on that machine with
 
 ## TODO
 
+- **YubiKey-backed file encryption on home-g16**:
+  - *Status (2026-12-10)*: With the Security Key C NFC, `age` 1.3.2 and
+    `age-plugin-fido2prf` 0.3.1 stalled at
+    `age: waiting on fido2prf plugin...` after the user touched the flashing
+    key. Troubleshooting in a separate thread did not resolve it. The `age_*`
+    aliases also failed in Nushell after opening a new terminal.
+  - The file encryption profile now uses GnuPG symmetric encryption with a
+    passphrase. It installs `gpg_e`, `gpg_d`, `gpg_fe`, and `gpg_fd` as commands
+    available in Fish and Nushell. Revisit the FIDO2 setup when the hang can be
+    reproduced and diagnosed.
+
 - **KeePassXC Wayland Auto-Type on niri**:
   - KeePassXC is declared in `home/profiles/password-manager.nix` for Daybreak
     passkeys. The user manages the Firefox extension; browser passwords and
