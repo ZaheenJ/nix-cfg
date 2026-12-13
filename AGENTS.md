@@ -123,11 +123,13 @@ Day-to-day changes to home-g16 are applied on that machine with
   - `home/hosts/home-g16/serein.nix` wraps only the laptop's Serein package;
     `local.serein.package` keeps terminal, niri, and desktop/URL launches aligned.
     Remove the workaround once an upstream fix is verified on this laptop.
-  - *Rechecked (2026-12-06)*: Serein `76df5f69` includes
+  - Serein `76df5f69` includes
     [PR #1211](https://github.com/ViceVerse-cz/Serein/commit/60106093fb2adb85d2f29d903550c446ca428c04),
-    which skips NVDEC for attachments after GStreamer initialization. VA-API
-    discovery still needs a hardware check on this laptop. Keep the Intel-only
-    wrapper.
+    which skips NVDEC for attachments after GStreamer initialization.
+  - *Rechecked (2026-12-13)*: Serein `563203da` still initializes GStreamer
+    before filtering NVIDIA decoders, and its Nix package still exposes the VA
+    plugin through `gst-plugins-bad`. Serein is disabled on `home-g16`. Retain
+    the Intel-only wrapper pending a hardware retest.
 
 - **Pi output budget after Billion Context compression**:
   - Pi sizes output from stale pre-compression usage. On 2026-10-09, it
@@ -147,12 +149,13 @@ Day-to-day changes to home-g16 are applied on that machine with
     actual published `restoreOutputBudget` left a native Pi budget of 3,312 unchanged despite
     a known 65,536 ceiling. Retain the patched 0.1.178 pin and regression tests.
     Audited source: [0.1.211 commit](https://github.com/ranxianglei/billion-context/tree/e226544f556712e33f3ef1d9fe5b4dc2b7715e15).
-  - *Rechecked (2026-12-06)*: [Pi 1.7.0](https://github.com/earendil-works/pi/blob/v1.7.0/packages/ai/src/api/simple-options.ts)
-    from the Linux pin and upstream 1.8.0 both still clamp against the client
-    context estimate. The published [Billion Context 0.1.218](https://github.com/ranxianglei/billion-context/blob/v0.1.218/src/server/side-request.ts)
-    Pi bundle left a native request at 3,312 tokens with a known 65,536-token
-    ceiling. Restoration above 200 tokens still requires the Dsh lane. Keep
-    the patched 0.1.178 pin and regression checks.
+  - *Rechecked (2026-12-13)*: [Pi 1.8.0](https://github.com/earendil-works/pi/blob/v1.8.0/packages/ai/src/api/simple-options.ts)
+    from the Linux pin and upstream [1.10.0](https://github.com/earendil-works/pi/blob/v1.10.0/packages/ai/src/api/simple-options.ts)
+    still clamp against the client context estimate. A probe of the published
+    [Billion Context 0.1.219](https://github.com/ranxianglei/billion-context/releases/tag/v0.1.219)
+    bundle left a Pi request at 3,312 tokens and restored the same request on
+    the Dsh lane to its known 65,536-token ceiling. Keep the patched 0.1.178
+    pin and regression checks.
 
 - **NVIDIA open driver — battery NVPCF D0 wakeups**:
   - *Symptom*: On battery, each 1% charge drop wakes the otherwise idle dGPU
@@ -169,8 +172,8 @@ Day-to-day changes to home-g16 are applied on that machine with
     stable driver and should be removed once the PR is released upstream. An
     incompatible or already-applied patch will intentionally fail the build
     rather than silently losing the workaround.
-  - *Rechecked (2026-12-06)*: PR 1299 remains open. The Linux pin selects
-    [620.73.04](https://github.com/NVIDIA/open-gpu-kernel-modules/releases/tag/620.73.04),
+  - *Rechecked (2026-12-13)*: PR 1299 remains open. The Linux pin selects
+    [620.85.02](https://github.com/NVIDIA/open-gpu-kernel-modules/releases/tag/620.85.02),
     and the local patch applies to its source without fuzz. Keep the patch.
 
 ## User preferences (load-bearing)
