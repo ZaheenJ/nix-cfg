@@ -29,7 +29,10 @@
   home.homeDirectory = "/home/zaheenj";
   home.stateVersion = "26.05";
 
-  home.packages = [ pkgs.bubblewrap ];
+  home.packages = [
+    pkgs.bubblewrap
+    pkgs.discord
+  ];
 
   # Session paths and variables are loaded explicitly by the shared shell modules.
   programs.nushell.loadSessionVariables = false;
