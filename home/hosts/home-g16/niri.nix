@@ -1,5 +1,5 @@
 # ASUS-specific niri policy and application bindings.
-{ ... }:
+{ config, lib, ... }:
 {
   wayland.windowManager.niri = {
     systemd.enable = false;
@@ -86,8 +86,8 @@
           spawn = [ "zathura" ];
         };
         "Mod+D" = {
-          _props.hotkey-overlay-title = "Discord: Serein";
-          spawn = [ "serein" ];
+          _props.hotkey-overlay-title = "Discord";
+          spawn = [ (if config.local.serein.enable then "serein" else "discord") ];
         };
       };
 
@@ -120,10 +120,10 @@
         {
           window-rule._children = [
             { match._props.app-id = "ghostty$"; }
-            { match._props.app-id = "^cz[.]viceverse[.]serein$"; }
             { match._props.app-id = "zathura$"; }
-            { background-effect.blur = true; }
-          ];
+          ]
+          ++ lib.optional config.local.serein.enable { match._props.app-id = "^cz[.]viceverse[.]serein$"; }
+          ++ [ { background-effect.blur = true; } ];
         }
       ];
     };

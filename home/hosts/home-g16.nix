@@ -1,5 +1,5 @@
 # Home Manager profile for the personal ASUS laptop.
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   imports = [
     ../profiles/base.nix
@@ -33,6 +33,9 @@
     pkgs.bubblewrap
     pkgs.discord
   ];
+
+  local.serein.enable = false;
+  xdg.mimeApps.defaultApplications."x-scheme-handler/discord" = lib.mkDefault "discord.desktop";
 
   # Session paths and variables are loaded explicitly by the shared shell modules.
   programs.nushell.loadSessionVariables = false;
