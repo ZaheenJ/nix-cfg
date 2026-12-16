@@ -2,6 +2,7 @@ let
   laptop = "eDP-1";
   samsung = "Samsung Electric Company C32R50x H4CX605453Y";
   dell = "Dell Inc. DELL D2721H 7C0JQ23";
+  acer = "Acer Technologies MG275U X2 163002EF12X00";
 in
 {
   services.kanshi = {
@@ -41,20 +42,34 @@ in
       }
       {
         profile = {
-          name = "monitor-right";
+          name = "dorm";
           outputs = [
-            {
-              criteria = laptop;
-              status = "enable";
-              position = "0,0";
-              scale = 1.5;
-            }
             {
               criteria = dell;
               status = "enable";
-              # Niri rounds the laptop's scaled width up to 1707 for overlap checks.
-              position = "1707,0";
+              mode = "1920x1080@60Hz";
+              position = "0,0";
               scale = 1.0;
+              transform = "normal";
+            }
+            {
+              criteria = laptop;
+              status = "enable";
+              mode = "2560x1600@240Hz";
+              position = "1920,0";
+              scale = 1.5;
+              transform = "normal";
+              adaptiveSync = true;
+            }
+            {
+              criteria = acer;
+              status = "enable";
+              mode = "2560x1440@210Hz";
+              # Niri rounds the laptop's scaled width up to 1707 for overlap checks.
+              position = "3627,0";
+              scale = 1.25;
+              transform = "normal";
+              adaptiveSync = true;
             }
           ];
         };
