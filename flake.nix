@@ -47,6 +47,10 @@
       url = "github:ViceVerse-cz/Serein";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    aven = {
+      url = "https://github.com/raine/aven/releases/download/v0.1.57/aven-nix.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -81,6 +85,7 @@
               useUserPackages = true;
               extraSpecialArgs = {
                 inherit inputs;
+                avenPackage = inputs.aven.packages.${system}.default;
                 helixInput = inputs.helix;
               };
               users.zaheenj = import ./home/hosts/home-g16.nix;

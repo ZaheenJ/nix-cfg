@@ -54,9 +54,4 @@ in
     hostname = "mandubumz-server";
     user = "mandubumz";
   };
-
-  programs.taskwarrior.extraConfig = ''
-    # Include machine-local sync credentials (WingTask)
-    include ~/.config/task/sync.rc
-  '';
 }

@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "aven": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797716398,
+        "narHash": "sha256-TklN5TIopDMSa6Zw3LeuyXnaD8v/jdKQDXcRKg01W8c=",
+        "type": "tarball",
+        "url": "https://github.com/raine/aven/releases/download/v0.1.57/aven-nix.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/raine/aven/releases/download/v0.1.57/aven-nix.tar.gz"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1781825982,
@@ -318,6 +335,7 @@
     },
     "root": {
       "inputs": {
+        "aven": "aven",
         "gaze": "gaze",
         "helix": "helix",
         "helix-darwin": "helix-darwin",
