@@ -1,8 +1,10 @@
-# Generic niri configuration. Hardware and application exceptions are layered
-# by the host module.
+# Generic niri configuration.
 { config, ... }:
 {
-  imports = [ ./niri/keybindings.nix ];
+  imports = [
+    ./niri/applications.nix
+    ./niri/keybindings.nix
+  ];
 
   wayland.windowManager.niri = {
     enable = true;

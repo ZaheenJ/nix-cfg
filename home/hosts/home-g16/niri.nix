@@ -50,41 +50,6 @@
             "-p"
           ];
         };
-        "Mod+T" = {
-          _props.hotkey-overlay-title = "Open Terminal";
-          spawn = [ "ghostty" ];
-        };
-        "Mod+M" = {
-          _props.hotkey-overlay-title = "Music player: rmpc";
-          spawn = [
-            "ghostty"
-            "-e"
-            "rmpc"
-          ];
-        };
-        "Mod+W" = {
-          _props.hotkey-overlay-title = "Web browser: Firefox";
-          spawn = [ "firefox" ];
-        };
-        "Mod+I" = {
-          _props.hotkey-overlay-title = "Incognito web browser: Firefox";
-          spawn = [
-            "firefox"
-            "--private-window"
-          ];
-        };
-        "Mod+Y" = {
-          _props.hotkey-overlay-title = "Youtube";
-          spawn = [
-            "firefox"
-            "--new-window"
-            "youtube.com"
-          ];
-        };
-        "Mod+Z" = {
-          _props.hotkey-overlay-title = "PDF Reader: zathura";
-          spawn = [ "zathura" ];
-        };
         "Mod+D" = {
           _props.hotkey-overlay-title = "Discord";
           spawn = [ (if config.local.serein.enable then "serein" else "discord") ];
@@ -106,26 +71,13 @@
             };
           };
         }
-        {
-          window-rule._children = [
-            {
-              match._props = {
-                app-id = "firefox$";
-                title = "^Picture-in-Picture$";
-              };
-            }
-            { open-floating = true; }
-          ];
-        }
-        {
-          window-rule._children = [
-            { match._props.app-id = "ghostty$"; }
-            { match._props.app-id = "zathura$"; }
-          ]
-          ++ lib.optional config.local.serein.enable { match._props.app-id = "^cz[.]viceverse[.]serein$"; }
-          ++ [ { background-effect.blur = true; } ];
-        }
-      ];
+      ]
+      ++ lib.optional config.local.serein.enable {
+        window-rule = {
+          match._props.app-id = "^cz[.]viceverse[.]serein$";
+          background-effect.blur = true;
+        };
+      };
     };
   };
 }
