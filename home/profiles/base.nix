@@ -19,11 +19,6 @@
 
   programs.home-manager.enable = true;
 
-  programs.taskwarrior = {
-    enable = true;
-    package = pkgs.taskwarrior3;
-  };
-
   # Defining in Nix allows to merge with abbreivations defined elsewhere (ytda)
   local.nushell.abbreviations = {
     se = "sudo -E";
@@ -80,7 +75,6 @@
       bottom
       tokei
       libqalculate
-      taskwarrior-tui
       android-tools
     ])
     ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.man-pages ];
