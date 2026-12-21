@@ -1,22 +1,19 @@
-if (( $# < 1 || $# > 2 )); then
-  printf 'Usage: gpg_fe FOLDER [ARCHIVE]\n       gpg_fd ARCHIVE [DIRECTORY]\n' >&2
+if (( $# < 2 || $# > 3 )) || [[ $1 != encrypt && $1 != decrypt ]]; then
+  printf 'Usage: gpg-folder encrypt FOLDER [ARCHIVE]\n       gpg-folder decrypt ARCHIVE [DIRECTORY]\n' >&2
   exit 2
 fi
 
-input=$(realpath -e -- "$1")
-case "$operation" in
-  encrypt)
-    if [[ ! -d $input ]]; then
-      printf 'Expected a directory: %s\n' "$input" >&2
-      exit 1
-    fi
-    output=${2:-"$input.tar.gpg"}
-    ;;
-  decrypt)
-    output=${2:-"${input%.tar.gpg}.restored"}
-    ;;
-  *) exit 2 ;;
-esac
+operation=$1
+input=$(realpath -e -- "$2")
+if [[ $operation == encrypt ]]; then
+  if [[ ! -d $input ]]; then
+    printf 'Expected a directory: %s\n' "$input" >&2
+    exit 1
+  fi
+  output=${3:-"$input.tar.gpg"}
+else
+  output=${3:-"${input%.tar.gpg}.restored"}
+fi
 
 parent=$(realpath -e -- "$(dirname -- "$output")")
 output="${parent%/}/$(basename -- "$output")"

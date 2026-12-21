@@ -38,6 +38,13 @@
   # Session paths and variables are loaded explicitly by the shared shell modules.
   programs.nushell.loadSessionVariables = false;
 
+  local.nushell.abbreviations = {
+    gpg_e = "gpg --no-symkey-cache --symmetric";
+    gpg_d = "gpg --no-symkey-cache --decrypt";
+    gpg_fe = "gpg-folder encrypt";
+    gpg_fd = "gpg-folder decrypt";
+  };
+
   programs.ssh.settings.mandu = {
     hostname = "mandubumz-server";
     user = "mandubumz";

@@ -1,6 +1,11 @@
 { inputs, pkgs, ... }:
 let
-  serein = inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.serein;
+  serein = inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.serein.overrideAttrs (oldAttrs: {
+    # Fat LTO exhausted the laptop's memory during the release build.
+    env = (oldAttrs.env or { }) // {
+      CARGO_PROFILE_RELEASE_LTO = "thin";
+    };
+  });
 in
 {
   # VA-API discovery otherwise initializes NVIDIA/CUDA and prevents runtime D3.

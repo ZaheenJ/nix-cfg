@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -10,12 +11,15 @@ let
       inherit name text;
       runtimeInputs = [ config.programs.gpg.package ] ++ dependencies;
     };
+  gpgFolder = gpgCommand "gpg-folder" [ pkgs.coreutils pkgs.gnutar ] (
+    builtins.readFile ./file-encryption/gpg-folder.sh
+  );
   gpgFolderCommand =
     name: operation:
-    gpgCommand name [ pkgs.coreutils pkgs.gnutar ] ''
-      operation=${operation}
-      ${builtins.readFile ./file-encryption/gpg-folder.sh}
-    '';
+    pkgs.writeShellApplication {
+      inherit name;
+      text = ''exec ${lib.getExe gpgFolder} ${operation} "$@"'';
+    };
 in
 {
   programs.gpg.enable = true;
@@ -27,6 +31,7 @@ in
   home.packages = [
     (gpgCommand "gpg_e" [ ] ''exec gpg --no-symkey-cache --symmetric "$@"'')
     (gpgCommand "gpg_d" [ ] ''exec gpg --no-symkey-cache --decrypt "$@"'')
+    gpgFolder
     (gpgFolderCommand "gpg_fe" "encrypt")
     (gpgFolderCommand "gpg_fd" "decrypt")
   ];
