@@ -4,16 +4,18 @@
 }:
 let
   routerUrl = "http://127.0.0.1:8080";
-  qwen38Ascii = "islamsidratul/Qwen3.8-27B-ByteShape-IQ4_XS-ASCII-GGUF:IQ4_XS";
-  qwen38Byteshape = "byteshape/Qwen3.8-27B-GGUF:IQ4_XS";
-  qwen38Unsloth = "unsloth/Qwen3.8-27B-GGUF:IQ4_XS";
-  qwen35 = "unsloth/Qwen3.5-9B-GGUF:Q5_K_M";
+  inherit (import ../../lib/local-ai-models.nix)
+    qwen38Ascii
+    qwen38Byteshape
+    qwen38Unsloth
+    qwen35
+    ;
   qwen38Compaction = {
     reserveTokens = 8192;
     keepRecentTokens = 8192;
   };
-  qwen38Override = {
-    contextWindow = 32768;
+  qwen38Override = { contextWindow, ... }: {
+    inherit contextWindow;
     reasoning = true;
     thinkingLevelMap = {
       off = "off";
@@ -43,28 +45,26 @@ in
 
     settings = {
       defaultProvider = "llama.cpp";
-      defaultModel = qwen38Ascii;
+      defaultModel = qwen38Ascii.id;
       modelThinkingLevels = {
-        "llama.cpp/${qwen38Ascii}" = "xhigh";
-        "llama.cpp/${qwen38Byteshape}" = "xhigh";
-        "llama.cpp/${qwen38Unsloth}" = "xhigh";
-        "llama.cpp/${qwen35}" = "medium";
+        "llama.cpp/${qwen38Ascii.id}" = "xhigh";
+        "llama.cpp/${qwen38Byteshape.id}" = "xhigh";
+        "llama.cpp/${qwen38Unsloth.id}" = "xhigh";
+        "llama.cpp/${qwen35.id}" = "medium";
       };
       compaction.modelOverrides = {
-        "llama.cpp/${qwen38Ascii}" = qwen38Compaction;
-        "llama.cpp/${qwen38Byteshape}" = qwen38Compaction;
-        "llama.cpp/${qwen38Unsloth}" = qwen38Compaction;
+        "llama.cpp/${qwen38Ascii.id}" = qwen38Compaction;
+        "llama.cpp/${qwen38Byteshape.id}" = qwen38Compaction;
+        "llama.cpp/${qwen38Unsloth.id}" = qwen38Compaction;
       };
     };
 
     models.providers."llama.cpp".modelOverrides = {
-      "${qwen38Ascii}" = qwen38Override // {
-        contextWindow = 65536;
-      };
-      "${qwen38Byteshape}" = qwen38Override;
-      "${qwen38Unsloth}" = qwen38Override;
-      "${qwen35}" = {
-        contextWindow = 131072;
+      "${qwen38Ascii.id}" = qwen38Override qwen38Ascii;
+      "${qwen38Byteshape.id}" = qwen38Override qwen38Byteshape;
+      "${qwen38Unsloth.id}" = qwen38Override qwen38Unsloth;
+      "${qwen35.id}" = {
+        inherit (qwen35) contextWindow;
         reasoning = true;
         thinkingLevelMap = {
           off = "off";

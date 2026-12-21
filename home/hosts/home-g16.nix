@@ -1,10 +1,12 @@
 # Home Manager profile for the personal ASUS laptop.
 { lib, pkgs, ... }:
+let
+  enableLocalAi = false;
+in
 {
   imports = [
     ../profiles/base.nix
     ../profiles/cloud-ai-tools.nix
-    ../profiles/local-ai-client.nix
     ../profiles/cli-extras.nix
     ../profiles/desktop-agnostic.nix
     ../profiles/browser-extras.nix
@@ -19,11 +21,14 @@
     ./home-g16/power.nix
     ./home-g16/serein.nix
     ./home-g16/discord.nix
-    ./home-g16/pi-sandbox.nix
     ./home-g16/monitoring.nix
     ./home-g16/kanshi.nix
     ./home-g16/niri.nix
     ./home-g16/noctalia.nix
+  ]
+  ++ lib.optionals enableLocalAi [
+    ../profiles/local-ai-client.nix
+    ./home-g16/pi-sandbox.nix
   ];
 
   home.username = "zaheenj";

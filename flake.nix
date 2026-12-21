@@ -118,10 +118,15 @@
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
       formatter.aarch64-darwin = nixpkgs-darwin.legacyPackages.aarch64-darwin.nixfmt-tree;
 
-      checks.${system} = import ./checks {
-        pkgs = inputs.self.nixosConfigurations.home-g16.pkgs;
-        piPackageDir = builtins.head inputs.self.nixosConfigurations.home-g16.config.home-manager.users.zaheenj.programs.pi-coding-agent.settings.packages;
-      };
+      checks.${system} =
+        let
+          pkgs = inputs.self.nixosConfigurations.home-g16.pkgs;
+          piPackages = pkgs.callPackage ./pkgs/pi-extensions { };
+        in
+        import ./checks {
+          inherit pkgs;
+          piPackageDir = "${piPackages}/node_modules/billion-context";
+        };
       checks.aarch64-darwin = import ./checks {
         pkgs = inputs.self.darwinConfigurations.mandubumz-server.pkgs;
       };

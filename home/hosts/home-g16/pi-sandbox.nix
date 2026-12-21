@@ -5,16 +5,7 @@
   ...
 }:
 let
-  piPackages = pkgs.importNpmLock.buildNodeModules {
-    npmRoot = ../../../pkgs/pi-extensions;
-    nodejs = pkgs.nodejs;
-    derivationArgs = {
-      npmFlags = [ "--legacy-peer-deps" ];
-      postInstall = ''
-        node ${../../../pkgs/pi-extensions}/patch-output-budget.mjs "$out/node_modules/billion-context"
-      '';
-    };
-  };
+  piPackages = pkgs.callPackage ../../../pkgs/pi-extensions { };
 
   stateDir = "${config.home.homeDirectory}/.local/state/pi-sandbox";
   piConfigDir = "${stateDir}/.pi/agent";
