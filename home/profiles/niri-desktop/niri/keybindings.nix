@@ -1,13 +1,31 @@
+{ lib, ... }:
+let
+  workspaceBinds = lib.mergeAttrsList (
+    map (number: {
+      "Mod+${toString number}".focus-workspace._args = [ number ];
+      "Mod+Shift+${toString number}".move-column-to-workspace._args = [ number ];
+      "Mod+Ctrl+${toString number}" = {
+        _props.repeat = false;
+        move-window-to-workspace = {
+          _args = [ number ];
+          _props.focus = false;
+        };
+      };
+    }) (lib.range 1 9)
+  );
+in
 {
-  wayland.windowManager.niri.settings.binds = {
+  wayland.windowManager.niri.settings.binds = workspaceBinds // {
     "Mod+O" = {
       _props.repeat = false;
       toggle-overview = { };
     };
     "Mod+Ctrl+Slash" = {
+      _props.repeat = false;
       show-hotkey-overlay = { };
     };
     "Mod+B" = {
+      _props.repeat = false;
       _props.hotkey-overlay-title = "Toggle bar";
       spawn = [
         "noctalia"
@@ -16,13 +34,16 @@
       ];
     };
     "Mod+Shift+D" = {
+      _props.repeat = false;
       power-off-monitors = { };
     };
     "Mod+Escape" = {
+      _props.repeat = false;
       _props.allow-inhibiting = false;
       toggle-keyboard-shortcuts-inhibit = { };
     };
     "Mod+R" = {
+      _props.repeat = false;
       _props.hotkey-overlay-title = "Application Launcher";
       spawn = [
         "vicinae"
@@ -30,6 +51,7 @@
       ];
     };
     "Mod+V" = {
+      _props.repeat = false;
       _props.hotkey-overlay-title = "Clipboard Manager";
       spawn = [
         "vicinae"
@@ -37,6 +59,7 @@
       ];
     };
     "Mod+Period" = {
+      _props.repeat = false;
       _props.hotkey-overlay-title = "Settings";
       spawn = [
         "noctalia"
@@ -45,6 +68,7 @@
       ];
     };
     "Mod+N" = {
+      _props.repeat = false;
       _props.hotkey-overlay-title = "Notification Center";
       spawn = [
         "noctalia"
@@ -55,6 +79,7 @@
       ];
     };
     "Mod+Shift+L" = {
+      _props.repeat = false;
       _props.hotkey-overlay-title = "Lock Screen";
       spawn = [
         "noctalia"
@@ -64,6 +89,7 @@
       ];
     };
     "Mod+Ctrl+Q" = {
+      _props.repeat = false;
       quit = { };
     };
 
@@ -84,6 +110,7 @@
       ];
     };
     XF86AudioMute = {
+      _props.repeat = false;
       _props.allow-when-locked = true;
       spawn = [
         "noctalia"
@@ -92,6 +119,7 @@
       ];
     };
     XF86AudioMicMute = {
+      _props.repeat = false;
       _props.allow-when-locked = true;
       spawn = [
         "noctalia"
@@ -100,6 +128,7 @@
       ];
     };
     XF86AudioPlay = {
+      _props.repeat = false;
       _props.allow-when-locked = true;
       spawn = [
         "noctalia"
@@ -109,6 +138,7 @@
       ];
     };
     XF86AudioStop = {
+      _props.repeat = false;
       _props.allow-when-locked = true;
       spawn = [
         "noctalia"
@@ -118,6 +148,7 @@
       ];
     };
     XF86AudioPrev = {
+      _props.repeat = false;
       _props.allow-when-locked = true;
       spawn = [
         "noctalia"
@@ -127,6 +158,7 @@
       ];
     };
     XF86AudioNext = {
+      _props.repeat = false;
       _props.allow-when-locked = true;
       spawn = [
         "noctalia"
@@ -157,19 +189,36 @@
       close-window = { };
     };
     "Mod+F" = {
+      _props.repeat = false;
       maximize-column = { };
     };
+    "Mod+Shift+F" = {
+      _props.repeat = false;
+      expand-column-to-available-width = { };
+    };
     "Mod+Ctrl+F" = {
+      _props.repeat = false;
       fullscreen-window = { };
     };
     "Mod+Space" = {
+      _props.repeat = false;
       toggle-window-floating = { };
     };
     "Mod+Shift+Space" = {
+      _props.repeat = false;
       switch-focus-between-floating-and-tiling = { };
     };
     "Mod+Ctrl+T" = {
+      _props.repeat = false;
       toggle-column-tabbed-display = { };
+    };
+    "Mod+Tab" = {
+      _props.repeat = false;
+      focus-window-previous = { };
+    };
+    "Mod+Shift+Tab" = {
+      _props.repeat = false;
+      focus-workspace-previous = { };
     };
     "Mod+H" = {
       focus-column-or-monitor-left = { };
@@ -260,96 +309,6 @@
       move-column-left = { };
     };
 
-    "Mod+1" = {
-      focus-workspace = {
-        _args = [ 1 ];
-      };
-    };
-    "Mod+2" = {
-      focus-workspace = {
-        _args = [ 2 ];
-      };
-    };
-    "Mod+3" = {
-      focus-workspace = {
-        _args = [ 3 ];
-      };
-    };
-    "Mod+4" = {
-      focus-workspace = {
-        _args = [ 4 ];
-      };
-    };
-    "Mod+5" = {
-      focus-workspace = {
-        _args = [ 5 ];
-      };
-    };
-    "Mod+6" = {
-      focus-workspace = {
-        _args = [ 6 ];
-      };
-    };
-    "Mod+7" = {
-      focus-workspace = {
-        _args = [ 7 ];
-      };
-    };
-    "Mod+8" = {
-      focus-workspace = {
-        _args = [ 8 ];
-      };
-    };
-    "Mod+9" = {
-      focus-workspace = {
-        _args = [ 9 ];
-      };
-    };
-    "Mod+Shift+1" = {
-      move-column-to-workspace = {
-        _args = [ 1 ];
-      };
-    };
-    "Mod+Shift+2" = {
-      move-column-to-workspace = {
-        _args = [ 2 ];
-      };
-    };
-    "Mod+Shift+3" = {
-      move-column-to-workspace = {
-        _args = [ 3 ];
-      };
-    };
-    "Mod+Shift+4" = {
-      move-column-to-workspace = {
-        _args = [ 4 ];
-      };
-    };
-    "Mod+Shift+5" = {
-      move-column-to-workspace = {
-        _args = [ 5 ];
-      };
-    };
-    "Mod+Shift+6" = {
-      move-column-to-workspace = {
-        _args = [ 6 ];
-      };
-    };
-    "Mod+Shift+7" = {
-      move-column-to-workspace = {
-        _args = [ 7 ];
-      };
-    };
-    "Mod+Shift+8" = {
-      move-column-to-workspace = {
-        _args = [ 8 ];
-      };
-    };
-    "Mod+Shift+9" = {
-      move-column-to-workspace = {
-        _args = [ 9 ];
-      };
-    };
     "Mod+BracketLeft" = {
       consume-or-expel-window-left = { };
     };
@@ -372,6 +331,14 @@
         _args = [ "+10%" ];
       };
     };
+    "Mod+Ctrl+Minus" = {
+      _props.repeat = false;
+      switch-preset-column-width-back = { };
+    };
+    "Mod+Ctrl+Equal" = {
+      _props.repeat = false;
+      switch-preset-column-width = { };
+    };
     "Mod+Shift+Minus" = {
       set-window-height = {
         _args = [ "-10%" ];
@@ -382,20 +349,33 @@
         _args = [ "+10%" ];
       };
     };
+    "Mod+P" = {
+      _props.repeat = false;
+      set-dynamic-cast-window = { };
+    };
+    "Mod+Ctrl+P" = {
+      _props.repeat = false;
+      clear-dynamic-cast-target = { };
+    };
     "Mod+S" = {
-      screenshot = { };
-    };
-    "Mod+Ctrl+S" = {
-      screenshot-screen = { };
-    };
-    "Mod+Alt+S" = {
-      screenshot-window = { };
+      _props.repeat = false;
+      _props.hotkey-overlay-title = "Capture region";
+      spawn = [
+        "noctalia"
+        "msg"
+        "screenshot-region"
+        "--no-annotate"
+      ];
     };
     "Mod+Shift+S" = {
-      _props.hotkey-overlay-title = "Edit screenshot in clipboard: satty";
-      spawn-sh = {
-        _args = [ "wl-paste | satty -f -" ];
-      };
+      _props.repeat = false;
+      _props.hotkey-overlay-title = "Capture and annotate region";
+      spawn = [
+        "noctalia"
+        "msg"
+        "screenshot-region"
+        "--annotate"
+      ];
     };
   };
 }

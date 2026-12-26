@@ -10,24 +10,16 @@
       input.disable-power-key-handling = { };
 
       binds = {
-        "Mod+Shift+R" = {
-          _props = {
-            hotkey-overlay-title = "Reboot";
-            allow-when-locked = true;
-          };
-          spawn = [
-            "systemctl"
-            "reboot"
-          ];
-        };
         "Mod+Shift+P" = {
           _props = {
-            hotkey-overlay-title = "Poweroff";
-            allow-when-locked = true;
+            hotkey-overlay-title = "Session menu";
+            repeat = false;
           };
           spawn = [
-            "systemctl"
-            "poweroff"
+            "noctalia"
+            "msg"
+            "panel-toggle"
+            "session"
           ];
         };
         XF86KbdBrightnessUp = {
@@ -51,6 +43,7 @@
           ];
         };
         "Mod+D" = {
+          _props.repeat = false;
           _props.hotkey-overlay-title = "Discord";
           spawn = [ (if config.local.serein.enable then "serein" else "discord") ];
         };

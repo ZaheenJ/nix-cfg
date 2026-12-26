@@ -1,4 +1,7 @@
+{ config, lib, ... }:
 let
+  powerWatcher = lib.head config.systemd.user.services.power-watcher.Service.ExecStart;
+  refreshRate = "${powerWatcher} --refresh-only";
   laptop = "eDP-1";
   samsung = "Samsung Electric Company C32R50x H4CX605453Y";
   dell = "Dell Inc. DELL D2721H 7C0JQ23";
@@ -11,6 +14,7 @@ in
       {
         profile = {
           name = "mobile";
+          exec = refreshRate;
           outputs = [
             {
               criteria = laptop;
@@ -24,6 +28,7 @@ in
       {
         profile = {
           name = "monitor-left";
+          exec = refreshRate;
           outputs = [
             {
               criteria = samsung;
@@ -43,6 +48,7 @@ in
       {
         profile = {
           name = "dorm";
+          exec = refreshRate;
           outputs = [
             {
               criteria = dell;
@@ -55,7 +61,6 @@ in
             {
               criteria = laptop;
               status = "enable";
-              mode = "2560x1600@240Hz";
               position = "1920,0";
               scale = 1.5;
               transform = "normal";

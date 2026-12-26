@@ -19,7 +19,7 @@ in
     package = helixInput.packages.${pkgs.stdenv.hostPlatform.system}.default;
     extraPackages = with pkgs; [
       tinymist # typst LSP
-      nil # nix LSP
+      nixd # nix LSP
       nixfmt
       clang-tools # C/CPP LSP
       jdt-language-server # java
@@ -115,6 +115,10 @@ in
       };
       "language-server".slang-server.command = "slang-server";
       language = [
+        {
+          name = "nix";
+          "language-servers" = [ "nixd" ];
+        }
         {
           name = "systemverilog";
           "language-servers" = [ "slang-server" ];

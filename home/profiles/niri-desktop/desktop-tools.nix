@@ -1,7 +1,6 @@
 # Desktop utilities for the niri/Wayland stack.
 { pkgs, ... }:
 {
-  programs.satty.enable = true;
   home.packages = with pkgs; [
     nwg-displays
     nwg-look

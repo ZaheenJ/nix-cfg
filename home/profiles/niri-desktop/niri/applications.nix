@@ -3,6 +3,7 @@
   wayland.windowManager.niri.settings = lib.mkMerge [
     (lib.mkIf config.programs.ghostty.enable {
       binds."Mod+T" = {
+        _props.repeat = false;
         _props.hotkey-overlay-title = "Open Terminal";
         spawn = [ "ghostty" ];
       };
@@ -18,10 +19,12 @@
     (lib.mkIf config.programs.firefox.enable {
       binds = {
         "Mod+W" = {
+          _props.repeat = false;
           _props.hotkey-overlay-title = "Web browser: Firefox";
           spawn = [ "firefox" ];
         };
         "Mod+I" = {
+          _props.repeat = false;
           _props.hotkey-overlay-title = "Incognito web browser: Firefox";
           spawn = [
             "firefox"
@@ -29,6 +32,7 @@
           ];
         };
         "Mod+Y" = {
+          _props.repeat = false;
           _props.hotkey-overlay-title = "Youtube";
           spawn = [
             "firefox"
@@ -51,6 +55,7 @@
     })
     (lib.mkIf (config.programs.rmpc.enable && config.programs.ghostty.enable) {
       binds."Mod+M" = {
+        _props.repeat = false;
         _props.hotkey-overlay-title = "Music player: rmpc";
         spawn = [
           "ghostty"
@@ -61,6 +66,7 @@
     })
     (lib.mkIf config.programs.zathura.enable {
       binds."Mod+Z" = {
+        _props.repeat = false;
         _props.hotkey-overlay-title = "PDF Reader: zathura";
         spawn = [ "zathura" ];
       };
