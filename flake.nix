@@ -26,7 +26,7 @@
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.1.0";
+      url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # gj1118's Helix fork adds code folding, inline blame, and popup UI options.
