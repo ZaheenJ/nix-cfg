@@ -1,7 +1,10 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   programs.niri.enable = true;
   services.displayManager.defaultSession = "niri";
+
+  # Start the graphical greeter as soon as its dependencies are ready.
+  systemd.services.greetd.serviceConfig.Type = lib.mkForce "simple";
 
   # The greeter runs its own compositor; greetd launches the chosen Wayland
   # session after authentication.
