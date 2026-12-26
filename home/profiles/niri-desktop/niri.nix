@@ -89,12 +89,6 @@
       _children = [
         { spawn-at-startup._args = [ "noctalia" ]; }
         {
-          spawn-at-startup._args = [
-            "vicinae"
-            "server"
-          ];
-        }
-        {
           window-rule = {
             geometry-corner-radius = 20;
             clip-to-geometry = true;
@@ -117,7 +111,6 @@
         {
           layer-rule._children = [
             { match._props.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"; }
-            { match._props.namespace = "^vicinae$"; }
             { background-effect.xray = false; }
           ];
         }

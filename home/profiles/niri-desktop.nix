@@ -7,6 +7,5 @@
     ./niri-desktop/noctalia.nix
     ./niri-desktop/desktop-tools.nix
     ./niri-desktop/theming.nix
-    ./niri-desktop/vicinae.nix
   ];
 }

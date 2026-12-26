@@ -46,16 +46,20 @@ in
       _props.repeat = false;
       _props.hotkey-overlay-title = "Application Launcher";
       spawn = [
-        "vicinae"
-        "toggle"
+        "noctalia"
+        "msg"
+        "panel-toggle"
+        "launcher"
       ];
     };
     "Mod+V" = {
       _props.repeat = false;
       _props.hotkey-overlay-title = "Clipboard Manager";
       spawn = [
-        "vicinae"
-        "vicinae://launch/clipboard/history?toggle=true"
+        "noctalia"
+        "msg"
+        "panel-toggle"
+        "clipboard"
       ];
     };
     "Mod+Period" = {

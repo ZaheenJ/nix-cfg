@@ -43,8 +43,8 @@ Day-to-day changes to home-g16 are applied on that machine with
   `1198bc8f-1186-44a5-aed4-e9a0bbb80ab6`, subvolumes `@ @home @nix @log`.
   Arch lives on p7 (don't touch), Windows on p3.
 - Mount options (user prefers performance): `noatime,compress=zstd:1,commit=120`.
-- Desktop stack: **niri** (wayland, scrollable tiling) + **noctalia** shell +
-  xwayland-satellite + vicinae launcher, pipewire audio. Login is **greetd +
+- Desktop stack: **niri** (wayland, scrollable tiling) + **Noctalia** shell,
+  launcher and clipboard + xwayland-satellite, pipewire audio. Login is **greetd +
   noctalia-greeter** (password login); pam_gnome_keyring unlocks the login
   keyring on auth. Gaze is enabled for the short-lived `sudo`, `login`, and
   `polkit-1` PAM consumers, but deliberately excluded from `greetd` so face

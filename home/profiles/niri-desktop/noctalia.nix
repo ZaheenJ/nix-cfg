@@ -98,7 +98,6 @@
             "qt"
           ];
           community_ids = [
-            "vicinae"
             "steam"
             "yazi"
           ];
