@@ -7,7 +7,6 @@
     enable = true;
     settings = {
       command = "direct:nu";
-      scrollback-limit = 3023;
       mouse-hide-while-typing = true;
       copy-on-select = false;
       confirm-close-surface = false;
