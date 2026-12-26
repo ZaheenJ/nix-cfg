@@ -2,7 +2,7 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    nwg-displays
+    wdisplays
     nwg-look
     playerctl
     wev
