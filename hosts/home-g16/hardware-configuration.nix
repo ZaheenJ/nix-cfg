@@ -21,7 +21,7 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/1198bc8f-1186-44a5-aed4-e9a0bbb80ab6";
+    device = "/dev/disk/by-uuid/ce8c14fb-8642-4336-8db8-2ffab6c1f29d";
     fsType = "btrfs";
     options = [
       "subvol=@"
@@ -29,7 +29,7 @@
   };
 
   fileSystems."/home" = {
-    device = "/dev/disk/by-uuid/1198bc8f-1186-44a5-aed4-e9a0bbb80ab6";
+    device = "/dev/disk/by-uuid/ce8c14fb-8642-4336-8db8-2ffab6c1f29d";
     fsType = "btrfs";
     options = [
       "subvol=@home"
@@ -37,7 +37,7 @@
   };
 
   fileSystems."/nix" = {
-    device = "/dev/disk/by-uuid/1198bc8f-1186-44a5-aed4-e9a0bbb80ab6";
+    device = "/dev/disk/by-uuid/ce8c14fb-8642-4336-8db8-2ffab6c1f29d";
     fsType = "btrfs";
     options = [
       "subvol=@nix"
@@ -45,7 +45,7 @@
   };
 
   fileSystems."/var/log" = {
-    device = "/dev/disk/by-uuid/1198bc8f-1186-44a5-aed4-e9a0bbb80ab6";
+    device = "/dev/disk/by-uuid/ce8c14fb-8642-4336-8db8-2ffab6c1f29d";
     fsType = "btrfs";
     options = [
       "subvol=@log"
